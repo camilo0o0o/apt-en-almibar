@@ -99,7 +99,7 @@ export default function Home() {
           {hasEnteredApartment && apartmentVisible && (
             <div className="shrink-0 w-full pb-4 px-4 flex flex-col items-center gap-1 z-20">
               <div className="w-full max-w-xl flex flex-col items-center gap-1">
-                <p className="text-xs text-brand-green text-center">
+                <p className="text-lg text-brand-green text-center">
                   cuando esté lista tu composición no olvides
                 </p>
                 <div className="flex gap-2 items-center">

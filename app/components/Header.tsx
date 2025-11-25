@@ -9,7 +9,7 @@ interface HeaderProps {
 export default function Header({ isVisible }: HeaderProps) {
   return (
     <div 
-      className={`absolute top-2 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 transition-opacity duration-1000 ease-in-out ${
+      className={`absolute top-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 transition-opacity duration-1000 ease-in-out ${
         isVisible ? 'opacity-100' : 'opacity-0'
       }`}
     >
@@ -34,4 +34,5 @@ export default function Header({ isVisible }: HeaderProps) {
     </div>
   );
 }
+
 
