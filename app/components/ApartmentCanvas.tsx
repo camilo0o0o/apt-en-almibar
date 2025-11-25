@@ -19,7 +19,7 @@ export default function ApartmentCanvas() {
   const [traerInventory, setTraerInventory] = useState<ApartmentItem[]>(traerItems);
   const [canvasItems, setCanvasItems] = useState<CanvasItem[]>([]);
 
-  const handleReturnLast = () => {
+  const handleUndoLast = () => {
     if (canvasItems.length === 0) return;
 
     const lastItem = canvasItems[canvasItems.length - 1];
@@ -34,24 +34,6 @@ export default function ApartmentCanvas() {
     } else {
       setTraerInventory(prev => [...prev, itemToReturn].sort((a, b) => a.id.localeCompare(b.id)));
     }
-  };
-
-  const handleReturnAll = () => {
-    // Return all items to their inventories
-    const tengoToReturn: ApartmentItem[] = [];
-    const traerToReturn: ApartmentItem[] = [];
-
-    canvasItems.forEach(canvasItem => {
-      if (canvasItem.item.source === 'tengo') {
-        tengoToReturn.push(canvasItem.item);
-      } else {
-        traerToReturn.push(canvasItem.item);
-      }
-    });
-
-    setTengoInventory(prev => [...prev, ...tengoToReturn].sort((a, b) => a.id.localeCompare(b.id)));
-    setTraerInventory(prev => [...prev, ...traerToReturn].sort((a, b) => a.id.localeCompare(b.id)));
-    setCanvasItems([]);
   };
 
   const handleItemDrop = (item: ApartmentItem, position: { x: number; y: number }) => {
@@ -90,7 +72,7 @@ export default function ApartmentCanvas() {
 
   return (
     <DndProvider backend={HTML5Backend}>
-      <div className="flex w-full gap-4 items-center justify-center">
+      <div className="flex w-full gap-2 items-stretch justify-center max-h-full">
         {/* Left Sidebar - Lo que tengo */}
         <ApartmentSidebar
           title="Lo que tengo"
@@ -98,30 +80,18 @@ export default function ApartmentCanvas() {
         />
 
         {/* Center Canvas - Inside ContentCard */}
-        <div className="flex flex-col items-center gap-4">
-          {/* Control buttons - Above ContentCard */}
-          <div className="flex gap-2 z-30">
-            <button
-              onClick={handleReturnLast}
-              disabled={canvasItems.length === 0}
-              className="px-4 py-2 bg-brand-green text-brand-beige rounded-lg opacity-70 hover:opacity-100 transition-opacity font-medium disabled:opacity-30 disabled:cursor-not-allowed text-sm"
-            >
-              Return Last
-            </button>
-            <button
-              onClick={handleReturnAll}
-              disabled={canvasItems.length === 0}
-              className="px-4 py-2 bg-brand-green text-brand-beige rounded-lg opacity-70 hover:opacity-100 transition-opacity font-medium disabled:opacity-30 disabled:cursor-not-allowed text-sm"
-            >
-              Return All
-            </button>
-          </div>
-
-          <ContentCard isVisible={true} hideChildren={true} useApartmentBackground={true}>
+        <div className="flex-1 flex items-center justify-center">
+          <ContentCard 
+            isVisible={true} 
+            hideChildren={true} 
+            useApartmentBackground={true}
+          >
             <InteractiveApartment
               canvasItems={canvasItems}
               onItemDrop={handleItemDrop}
               onItemMove={handleItemMove}
+              onUndo={handleUndoLast}
+              canUndo={canvasItems.length > 0}
             />
           </ContentCard>
         </div>

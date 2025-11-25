@@ -18,16 +18,16 @@ export default function ThirdSlide() {
 
       {/* Main text content in the middle */}
       <div className="text-center space-y-3">
-        <p className={SLIDE_TEXT_STYLES.body}>
+        <p className={SLIDE_TEXT_STYLES.subtitle}>
           Ahora esa casa se abre.
         </p>
-        <p className={SLIDE_TEXT_STYLES.body}>
+        <p className={SLIDE_TEXT_STYLES.subtitle}>
           El <span className="font-bold">30 de noviembre</span> quiero celebrarla con quienes han sido parte de mi camino.
         </p>
-        <p className={SLIDE_TEXT_STYLES.body}>
+        <p className={SLIDE_TEXT_STYLES.subtitle}>
           Este sitio es la invitación,
         </p>
-        <p className={SLIDE_TEXT_STYLES.emphasis}>
+        <p className="text-xl md:text-2xl text-brand-green font-bold leading-relaxed">
           una forma de entrar antes de entrar.
         </p>
       </div>

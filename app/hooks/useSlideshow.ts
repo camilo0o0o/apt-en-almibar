@@ -3,6 +3,7 @@ import { useState, useEffect, useCallback } from 'react';
 interface UseSlideshowOptions {
   totalSlides: number;
   slideDelay?: number;
+  slideDurations?: number[];
   fadeDuration?: number;
   autoStart?: boolean;
 }
@@ -20,6 +21,7 @@ interface UseSlideshowReturn {
 export function useSlideshow({
   totalSlides,
   slideDelay = 5000,
+  slideDurations,
   fadeDuration = 1000,
   autoStart = true
 }: UseSlideshowOptions): UseSlideshowReturn {
@@ -56,12 +58,14 @@ export function useSlideshow({
       return;
     }
 
+    const activeDelay = slideDurations?.[currentSlide] ?? slideDelay;
+
     const timer = setTimeout(() => {
       transitionToSlide(currentSlide + 1);
-    }, slideDelay);
+    }, activeDelay);
 
     return () => clearTimeout(timer);
-  }, [currentSlide, isPaused, slideDelay, totalSlides, transitionToSlide]);
+  }, [currentSlide, isPaused, slideDelay, slideDurations, totalSlides, transitionToSlide]);
 
   const goToSlide = useCallback((index: number) => {
     if (index >= 0 && index < totalSlides && index !== currentSlide) {

@@ -54,7 +54,7 @@ export default function ContentCard({
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 z-20">
           <button 
             onClick={onButtonClick}
-            className="px-2 py-2 bg-brand-green text-brand-beige rounded-lg opacity-70 hover:opacity-100 transition-opacity font-medium"
+            className="px-2 py-2 bg-brand-green text-brand-beige rounded-lg opacity-70 hover:opacity-100 transition-opacity font-medium cursor-pointer"
           >
             {buttonLabel}
           </button>

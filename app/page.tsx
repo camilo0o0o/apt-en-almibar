@@ -1,21 +1,23 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Image from 'next/image';
 import DotGridBackground from "./components/DotGridBackground";
 import ContentCard from "./components/ContentCard";
 import ScreenSizeGuard from "./components/ScreenSizeGuard";
+import Header from "./components/Header";
 import WelcomeSlide from "./components/slides/WelcomeSlide";
 import SecondSlide from "./components/slides/SecondSlide";
 import ThirdSlide from "./components/slides/ThirdSlide";
 import FourthSlide from "./components/slides/FourthSlide";
 import ApartmentCanvas from "./components/ApartmentCanvas";
 import { useSlideshow } from "./hooks/useSlideshow";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 export default function Home() {
+  const slideDurations = [5000, 8000, 8000, 7000];
   const { currentSlide, isVisible, pauseAutoAdvance } = useSlideshow({
     totalSlides: 4,
-    slideDelay: 5000, // 5 seconds per slide
+    slideDurations,
     fadeDuration: 1000 // 1 second fade transition
   });
 
@@ -65,42 +67,17 @@ export default function Home() {
   return (
     <ScreenSizeGuard>
       <DotGridBackground>
-        <div className="relative min-h-screen">
-          {/* Persistent header from slide 2 onwards - positioned absolutely at top */}
-          <div 
-            className={`absolute top-4 md:top-8 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 md:gap-4 transition-opacity duration-1000 ease-in-out ${
-              headerVisible 
-                ? 'opacity-100' // Permanently visible after first appearance
-                : (currentSlide >= 1 && isVisible 
-                    ? 'opacity-100' // Fade in with content on slide 2
-                    : 'opacity-0')  // Hidden before slide 2
-            }`}
-          >
-            <div className="relative w-20 h-20 md:w-30 md:h-30">
-              <Image
-                src="/images/plaque_logo.png"
-                alt="Logo"
-                fill
-                className="object-contain drop-shadow-sm/50"
-                sizes="(max-width: 768px) 80px, 120px"
-              />
-            </div>
-            <div className="text-left">
-              <h1 className="text-2xl md:text-4xl font-regular text-brand-green tracking-wide leading-tight">
-                apartamento
-              </h1>
-              <p className="text-xs md:text-sm text-brand-green -mt-2">en</p>
-              <h2 className="text-2xl md:text-4xl font-regular text-brand-green tracking-wide leading-tight -mt-3.5">
-                almíbar
-              </h2>
-            </div>
-          </div>
+        <div className="relative h-screen overflow-hidden flex flex-col">
+          {/* Persistent header from slide 2 onwards */}
+          <Header 
+            isVisible={headerVisible || (currentSlide >= 1 && isVisible)}
+          />
 
-          {/* ContentCard always centered in the middle of the screen */}
-          <div className="flex min-h-screen items-center justify-center p-8">
+          {/* ContentCard centered with space reserved for header and footer */}
+          <div className="flex-1 flex items-center justify-center px-4 py-2 min-h-0">
             {hasEnteredApartment ? (
               <div 
-                className={`w-full transition-opacity duration-1000 ease-in-out ${
+                className={`w-full h-full flex items-center justify-center transition-opacity duration-1000 ease-in-out ${
                   apartmentVisible ? 'opacity-100' : 'opacity-0'
                 }`}
               >
@@ -117,6 +94,49 @@ export default function Home() {
               </ContentCard>
             )}
           </div>
+
+          {/* Footer buttons - only visible when in apartment view, always at bottom */}
+          {hasEnteredApartment && apartmentVisible && (
+            <div className="shrink-0 w-full pb-4 px-4 flex flex-col items-center gap-1 z-20">
+              <div className="w-full max-w-xl flex flex-col items-center gap-1">
+                <p className="text-xs text-brand-green text-center">
+                  cuando esté lista tu composición no olvides
+                </p>
+                <div className="flex gap-2 items-center">
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <a
+                        href="https://mywishlist.online/w/hwfdbh/daniels-wishlist"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-4 py-1.5 rounded border border-brand-green text-brand-green bg-gray-100 opacity-80 hover:opacity-100 transition-opacity font-medium text-sm shrink-0"
+                      >
+                        Wishlist
+                      </a>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      Los que pueden venir contigo ese dia
+                    </TooltipContent>
+                  </Tooltip>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <a
+                        href="https://www.icloud.com/invites/088gVyWmZvrOjsFacNvt1qziQ"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                  className="px-4 py-1.5 bg-gray-700 text-white rounded opacity-70 hover:opacity-100 transition-opacity font-medium text-sm shrink-0"
+                >
+                  RSVP
+                      </a>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      Confirma tu asistencia
+                    </TooltipContent>
+                  </Tooltip>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </DotGridBackground>
     </ScreenSizeGuard>

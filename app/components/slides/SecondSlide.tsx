@@ -9,7 +9,7 @@ export default function SecondSlide() {
       <p className={`${SLIDE_TEXT_STYLES.subtitle} mb-8 md:mb-16`}>
         Quise apropiarme de esa idea que me quedó resonando y convertirla en mi casa: un lugar para las ideas, los encuentros y el disfrute.
       </p>
-
+<br />
       {/* Bottom section with image overlay */}
       <div className="relative flex items-center justify-center">
         {/* Centered text */}
