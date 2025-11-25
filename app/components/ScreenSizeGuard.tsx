@@ -2,54 +2,51 @@
 
 import { useEffect, useState } from 'react';
 
-interface ScreenSizeGuardProps {
-  children: React.ReactNode;
-  minWidth?: number;
-  minHeight?: number;
-}
+export type ScreenMode = 'full' | 'medium' | 'portrait';
 
-export default function ScreenSizeGuard({ 
-  children, 
-  minWidth = 1280, 
-  minHeight = 832 
-}: ScreenSizeGuardProps) {
-  const [isValidSize, setIsValidSize] = useState<boolean | null>(null);
+export function useScreenMode(): ScreenMode | null {
+  const [screenMode, setScreenMode] = useState<ScreenMode | null>(null);
 
   useEffect(() => {
-    const checkSize = () => {
+    const checkScreenMode = () => {
       const width = window.innerWidth;
       const height = window.innerHeight;
-      setIsValidSize(width >= minWidth && height >= minHeight);
+      
+      // Portrait mode: height > width (mobile/vertical orientation)
+      if (height > width) {
+        setScreenMode('portrait');
+      }
+      // Full mode: width >= 1280px
+      else if (width >= 1280) {
+        setScreenMode('full');
+      }
+      // Medium mode: width < 1280px and landscape
+      else {
+        setScreenMode('medium');
+      }
     };
 
     // Initial check
-    checkSize();
+    checkScreenMode();
 
     // Listen for resize events
-    window.addEventListener('resize', checkSize);
+    window.addEventListener('resize', checkScreenMode);
 
     return () => {
-      window.removeEventListener('resize', checkSize);
+      window.removeEventListener('resize', checkScreenMode);
     };
-  }, [minWidth, minHeight]);
+  }, []);
 
-  // Don't render anything until we've checked the size (prevents flash)
-  if (isValidSize === null) {
-    return null;
-  }
+  return screenMode;
+}
 
-  if (!isValidSize) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-brand-beige p-8">
-        <div className="text-center max-w-2xl">
-          <p className="text-xl md:text-2xl text-brand-green leading-relaxed">
-            Este sitio requiere una pantalla más grande para una experiencia completa. Por favor, accede desde un dispositivo con pantalla de al menos 1280x832 píxeles.
-          </p>
-        </div>
-      </div>
-    );
-  }
+interface ScreenSizeGuardProps {
+  children: React.ReactNode;
+}
 
+export default function ScreenSizeGuard({ 
+  children
+}: ScreenSizeGuardProps) {
   return <>{children}</>;
 }
 
